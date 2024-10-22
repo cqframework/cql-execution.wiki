@@ -14,10 +14,10 @@ After reviewing the current [CQL 1.5.3 CI Build Change Log](https://build.fhir.o
 * Update `doProperIncludes` and `doIncludes` in `src/elm/list.ts` to support the point-based overload. The point-based overload was introduced prior to 1.5.3, but we missed supporting it. Based on [FHIR-35904](https://jira.hl7.org/browse/FHIR-35904), a `null` point is considered `equal` to any `null` item in the list.
 * Update `ProperIncludes` and `ProperIncludedIn` in `src/elm/overloaded.ts` to allow for `null` values on the point-based overloads. The trouble, however, is that if the 2nd argument is `null`, it is difficult to determine which overload is being used (see note above).
 
-**[FHIR-46437](https://jira.hl7.org/browse/FHIR-46437): Added documentation about accessibility of $this and $index elements**
-* _NOTE: The behavior of `$this` and `$index` are not specified well enough for implementations. It's unclear how they work with sub-queries, inside relationships, and within multi-source queries. I've posted a comment to the Jira issue._
-* `$this` is already supported for `sort`, but we should check that it works correctly in other places (`let`, `such that`, `where`, `return`).
-* Update classes as needed in `src/elm/query.ts` to support `$index`.
+**[FHIR-46437](https://jira.hl7.org/browse/FHIR-46437): Added documentation about accessibility of $this and $index elements in sort expressions**
+* _NOTE: This change originally encompassed much more, but based on my review and feedback has been scoped back to behavior within `sort` only._
+* `$this` is already supported for `sort` but `$index` is not.
+* Update classes as needed in `src/elm/query.ts` and related files to support `$index`.
 
 **[FHIR-46436](https://jira.hl7.org/browse/FHIR-46436): Clarified identifier hiding semantics**
 * I _think_ the engine supports this already, but we don't currently have any unit tests to verify this.
