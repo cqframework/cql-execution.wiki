@@ -32,6 +32,7 @@ After reviewing the current [CQL 1.5.3 CI Build Change Log](https://build.fhir.o
 * In looking into this, I think I discovered a bug in our code. If two tuples have the same keys, but not all the values are the same, then if the algorithm finds a case where one key's value is null but the other isn't, and that case is evaluated _before_ keys that have different non-null values, it will return `null` instead of `false`.
 * Update `deepCompareKeysAndValues` in `src/util/comparison.ts` so that if only returns null when `shouldReturnNull` is `true` *and* `finalComparisonResult` is also true.
 * Add tests for this specific use case in `test/util/comparison-test.ts` and `test/elm/comparison`.
+* Fixed in #327.
 
 **[FHIR-44783](https://jira.hl7.org/browse/FHIR-44783): Clarified type compatibility in conversion precedence**
 * The specific issue addressed in this update does not affect the engine since the engine already determines compatibility of tuples and choices in this way. This language, however, is within a portion of the spec that describes a precedence for resolving overloaded operations -- and the engine does not yet fully implement that precedence as described.
